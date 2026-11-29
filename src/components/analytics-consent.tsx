@@ -17,17 +17,29 @@ declare global {
   }
 }
 
+function getConsentStorage(): Storage | null {
+  try {
+    return window.localStorage ?? null;
+  } catch {
+    return null;
+  }
+}
+
 function readConsent(): ConsentChoice | null {
   try {
-    const stored = window.localStorage.getItem(CONSENT_KEY);
+    const stored = getConsentStorage()?.getItem(CONSENT_KEY);
     if (!stored) return null;
 
     const parsed = JSON.parse(stored) as StoredConsent;
     if (parsed.expiresAt > Date.now()) return parsed.choice;
 
-    window.localStorage.removeItem(CONSENT_KEY);
+    getConsentStorage()?.removeItem(CONSENT_KEY);
   } catch {
-    window.localStorage.removeItem(CONSENT_KEY);
+    try {
+      getConsentStorage()?.removeItem(CONSENT_KEY);
+    } catch {
+      // Storage can be unavailable in restricted browsers; consent still works for this visit.
+    }
   }
   return null;
 }
@@ -101,7 +113,11 @@ export function AnalyticsConsent() {
       choice: nextChoice,
       expiresAt: Date.now() + CONSENT_LIFETIME,
     };
-    window.localStorage.setItem(CONSENT_KEY, JSON.stringify(stored));
+    try {
+      getConsentStorage()?.setItem(CONSENT_KEY, JSON.stringify(stored));
+    } catch {
+      // Keep the choice in memory when browser storage is unavailable.
+    }
     setChoice(nextChoice);
     setSettingsOpen(false);
   }
