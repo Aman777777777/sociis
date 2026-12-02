@@ -2,6 +2,6 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/experiences")({
   beforeLoad: () => {
-    throw redirect({ to: "/", hash: "upcoming-experience" });
+    throw redirect({ to: "/", hash: "experiences" });
   },
 });
