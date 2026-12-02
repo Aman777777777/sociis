@@ -41,16 +41,18 @@ describe("App routing", () => {
     expect(matches.at(-1)?.routeId).toBe("/invitation");
   });
 
-  it("keeps the former Experiences URL available for its homepage redirect", () => {
+  it("redirects the former Experiences URL to the homepage Experiences section", async () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
-    const matches = router.matchRoutes("/experiences");
+    await router.navigate({ to: "/experiences" });
 
-    expect(matches.at(-1)?.routeId).toBe("/experiences");
+    expect(router.state.location.pathname).toBe("/");
+    expect(router.state.location.hash).toBe("experiences");
   });
 
-  it("sends desktop and mobile Experiences links directly to The 300 section", () => {
-    expect(bodyHtml.match(/href="#upcoming-experience">Experiences<\/a>/g)).toHaveLength(2);
+  it("sends desktop and mobile Experiences links to the Experiences section", () => {
+    expect(bodyHtml.match(/href="#experiences">Experiences<\/a>/g)).toHaveLength(2);
+    expect(bodyHtml).toContain('id="experiences"');
   });
 
   it("matches the VIP invitation instead of falling back to not found", () => {
