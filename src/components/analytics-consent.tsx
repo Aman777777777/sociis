@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { useRouterState } from "@tanstack/react-router";
 
 const CONSENT_KEY = "sociis.analytics.consent";
 const CONSENT_LIFETIME = 180 * 24 * 60 * 60 * 1000;
@@ -56,7 +55,6 @@ function clearAnalyticsCookies() {
 }
 
 export function AnalyticsConsent() {
-  const pagePath = useRouterState({ select: (state) => state.location.pathname });
   const [choice, setChoice] = useState<ConsentChoice | null>(null);
   const [ready, setReady] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -82,7 +80,6 @@ export function AnalyticsConsent() {
     window.gtag("consent", "update", { analytics_storage: "granted" });
     window.gtag("js", new Date());
     window.gtag("config", MEASUREMENT_ID, {
-      send_page_view: false,
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
     });
@@ -95,15 +92,6 @@ export function AnalyticsConsent() {
       document.head.appendChild(script);
     }
   }, [choice, hasMeasurementId]);
-
-  useEffect(() => {
-    if (!hasMeasurementId || choice !== "granted" || !window.gtag) return;
-    window.gtag("event", "page_view", {
-      page_path: pagePath,
-      page_title: document.title,
-      page_location: `${window.location.origin}${pagePath}`,
-    });
-  }, [choice, hasMeasurementId, pagePath]);
 
   useEffect(() => {
     if (choice !== "denied") return;
