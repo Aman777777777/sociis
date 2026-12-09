@@ -900,3 +900,39 @@ dialog select,dialog textarea{font-size:16px}
  .hero-scroll .scroll-label{display:none}
  .return-top{left:15px;bottom:15px}
 }
+
+.signup-panel{
+ position:fixed;z-index:80;right:24px;bottom:84px;width:min(420px,calc(100vw - 32px));
+ max-height:min(72dvh,620px);overflow-y:auto;overscroll-behavior:contain;
+ padding:24px;background:var(--paper);color:var(--ink);border:1px solid #bdc5b6;
+ border-radius:6px;box-shadow:0 12px 42px #071c1852;
+}
+.signup-panel-head{position:sticky;top:-24px;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin:-24px -24px 18px;padding:24px 24px 10px;background:var(--paper)}
+.signup-panel-head .eyebrow{margin-bottom:8px;color:var(--muted)}
+.signup-panel-head h2{max-width:290px;font-size:clamp(28px,3vw,36px);line-height:1.04;letter-spacing:-.045em}
+.signup-panel-head .icon-button{width:42px;height:42px}
+.signup-copy{font-size:13px;line-height:1.55}
+.signup-panel form>label{display:block;font-size:11px;margin:18px 0 7px}
+#signup-email{width:100%;min-height:46px;padding:10px 12px;border:1px solid #9eaa99;border-radius:3px;background:#fafaf4;color:var(--ink);font-size:14px}
+#signup-email[aria-invalid=true],#signup-consent[aria-invalid=true]{outline:2px solid #9d332c;outline-offset:2px}
+.signup-error{margin-top:7px;color:#8f2e28;font-size:11px;line-height:1.4}
+.signup-panel-actions{position:sticky;bottom:-24px;margin-top:18px;padding:14px 0 24px;background:var(--paper);border-top:1px solid #bdc5b6}
+.signup-consent{display:flex;align-items:flex-start;gap:10px;font-size:11px;line-height:1.5;cursor:pointer}
+#signup-consent{width:19px;height:19px;margin:0;flex:0 0 19px;accent-color:var(--green)}
+.signup-actions{display:flex;align-items:center;gap:18px;margin-top:14px}
+.signup-submit{min-height:44px;padding:11px 20px;border-radius:30px;background:var(--green);color:var(--paper);font-size:11px}
+.signup-submit:hover{background:#234b3b}
+.signup-privacy{font-size:11px;text-underline-offset:4px}
+.signup-success{margin-top:14px;padding:11px 12px;border-left:2px solid #718354;background:#e6eadb;font-size:12px;line-height:1.5}
+.signup-demo-note{margin-top:14px;color:var(--muted);font-size:10px;line-height:1.5}
+@media(max-width:760px){
+ .signup-panel{right:12px;bottom:calc(max(10px,env(safe-area-inset-bottom)) + var(--signup-viewport-offset,0px));width:calc(100vw - 24px);max-height:min(86dvh,var(--signup-viewport-height,86dvh));padding:18px;border-radius:9px}
+ .signup-panel-head{top:-18px;margin:-18px -18px 14px;padding:18px 18px 8px}
+ .signup-panel-head h2{font-size:29px;max-width:260px}
+ .signup-panel-head .icon-button{width:42px;height:42px}
+ .signup-copy{font-size:12px}
+ .signup-panel form>label{margin-top:14px}
+ #signup-email{font-size:16px}
+ .signup-panel-actions{bottom:-18px;padding:12px 0 18px}
+ .signup-consent{font-size:11px}
+}

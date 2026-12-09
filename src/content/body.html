@@ -537,12 +537,41 @@
 <a href="/club-64/?from=footer">Explore Club 64 ↗</a>
 <span>© 2026 <span class="sg-wordmark"><b>sociis</b>group</span> · Brussels</span>
 <a class="sg-reference-link" href="https://www.forbes.be/nl/van-intentie-naar-actie-de-missie-van-sociisgroup/" target="_blank" rel="noopener noreferrer">Featured in Forbes Belgium <span aria-hidden="true">↗</span><span class="sr-only"> (article in Dutch, opens in a new tab)</span></a>
+<a id="email-updates-open" href="#signup-panel" aria-controls="signup-panel">Email updates</a>
 <a id="privacy-open" data-legal="privacy" href="privacy.html">Privacy</a>
 <a data-legal="terms" href="terms.html">Terms</a>
 <a data-legal="cookies" href="cookies.html">Cookies</a>
 <button id="reduce-motion" aria-pressed="false">Reduce motion</button>
 </div>
 </footer>
+<section id="signup-panel" class="signup-panel" role="dialog" aria-modal="false" aria-labelledby="signup-title" tabindex="-1" hidden>
+<div class="signup-panel-head">
+<div>
+<p class="eyebrow">Email updates · Preview</p>
+<h2 id="signup-title" tabindex="-1">Stay in touch with sociisgroup</h2>
+</div>
+<button id="signup-close" class="icon-button" type="button" aria-label="Close email updates">×</button>
+</div>
+<p class="signup-copy">Receive occasional emails from sociisgroup about BEE, our partnerships and upcoming gatherings. Unsubscribe at any time.</p>
+<form id="signup-form" novalidate>
+<label for="signup-email">Email address</label>
+<input id="signup-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="signup-email-error">
+<p id="signup-email-error" class="signup-error" aria-live="polite" hidden></p>
+<div class="signup-panel-actions">
+<label class="signup-consent" for="signup-consent">
+<input id="signup-consent" name="consent" type="checkbox" required aria-describedby="signup-consent-error">
+<span>I agree to receive occasional email updates from sociisgroup.</span>
+</label>
+<p id="signup-consent-error" class="signup-error" aria-live="polite" hidden></p>
+<div class="signup-actions">
+<button class="signup-submit" type="submit">Subscribe</button>
+<a class="signup-privacy" data-legal="privacy" href="privacy.html">Privacy notice</a>
+</div>
+</div>
+<p id="signup-success" class="signup-success" role="status" aria-live="polite" hidden>Preview only — no subscription was created, and nothing was sent or saved.</p>
+</form>
+<p class="signup-demo-note">Preview only. Your email is not stored or sent.</p>
+</section>
 <button id="page-fullscreen" title="Full screen" class="film-button" aria-label="View website in full screen" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"></path></svg><span class="fullscreen-label">Full screen</span></button>
 <p id="page-fullscreen-status" role="status"></p>
 <button class="floating-contact" data-contact="general" hidden>Begin a conversation <span aria-hidden="true">↗</span>

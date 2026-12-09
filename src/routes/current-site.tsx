@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
 import bodyHtml from "@/content/body.html?raw";
+import { initializeSignupPopup } from "@/lib/signup-popup";
 
 const TITLE = "sociisgroup | Change behaviour. Shift the economic system.";
 const DESCRIPTION =
@@ -47,7 +48,11 @@ export function CurrentSite() {
     script.src = "/app.js";
     script.async = false;
     document.body.appendChild(script);
-    return () => script.remove();
+    const cleanupSignupPopup = initializeSignupPopup();
+    return () => {
+      cleanupSignupPopup();
+      script.remove();
+    };
   }, []);
 
   return <div dangerouslySetInnerHTML={{ __html: bodyHtml }} />;
