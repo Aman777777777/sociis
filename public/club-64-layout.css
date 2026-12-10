@@ -365,9 +365,10 @@
 .club64-page .club64-dialog {
   display: flex;
   flex-direction: column;
-  width: min(960px, 96vw);
+  width: min(1360px, 96vw);
   height: 94svh;
   max-height: 94svh;
+  margin: auto;
   padding: 0;
   border: 0;
   overflow: hidden;
@@ -391,10 +392,11 @@
 }
 
 .club64-page .club64-viewerstage {
-  display: grid;
+  display: flex;
   flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
   min-height: 0;
-  place-items: center;
   overflow: auto;
   padding: 14px;
 }
@@ -404,6 +406,7 @@
   display: flex;
   width: fit-content;
   max-width: 100%;
+  height: 100%;
   max-height: 100%;
   align-items: center;
   justify-content: center;
@@ -438,13 +441,14 @@
 }
 
 .club64-page .club64-viewerstage.is-zoomed .club64-page-frame {
-  width: max-content;
+  width: 100%;
   max-width: none;
+  height: auto;
   max-height: none;
 }
 
 .club64-page .club64-viewerstage.is-zoomed .club64-viewerimage {
-  width: min(900px, calc(100vw - 36px));
+  width: 100%;
   max-width: none;
   max-height: none;
   cursor: zoom-out;
@@ -568,6 +572,7 @@
 
   .club64-page .club64-dialog {
     width: 100vw;
+    max-width: none;
     height: 100svh;
     max-height: 100svh;
     margin: 0;
@@ -584,7 +589,7 @@
   }
 
   .club64-page .club64-viewerstage.is-zoomed .club64-viewerimage {
-    width: calc(100vw - 24px);
+    width: 100%;
   }
 
   .club64-page .club64-footer {
