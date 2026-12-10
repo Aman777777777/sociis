@@ -34,6 +34,21 @@ afterEach(() => {
 });
 
 describe("email updates preview", () => {
+  it("shows active marketing consent and identifies the local-only preview", () => {
+    mountSignupPanel();
+
+    expect(document.querySelector(".signup-copy")).toHaveTextContent(
+      "This preview does not send emails or save your details.",
+    );
+    expect(document.querySelector("#signup-consent")).toBeRequired();
+    expect(document.querySelector(".signup-consent")).toHaveTextContent(
+      "Yes, I would like sociisgroup to email me about BEE, partnerships and upcoming gatherings.",
+    );
+    expect(document.querySelector(".signup-demo-note")).toHaveTextContent(
+      "does not submit your email or record your choice",
+    );
+  });
+
   it("opens after 8 seconds and 32px of scrolling without moving keyboard focus", () => {
     mountSignupPanel();
     openLink.focus();
@@ -128,6 +143,7 @@ describe("email updates preview", () => {
     fireEvent.submit(form);
     expect(success).not.toHaveAttribute("hidden");
     expect(success).toHaveTextContent("no subscription was created");
+    expect(success).toHaveTextContent("Pipedrive");
     expect(email).toHaveValue("");
     expect(consent).not.toBeChecked();
   });

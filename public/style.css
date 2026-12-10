@@ -208,7 +208,7 @@ strong{font-weight:600}
 .giving-heading h2{margin-bottom:30px}
 .giving-heading .lead{font-size:19px;max-width:460px}
 .giving-heading p:last-child:not(.eyebrow){font-size:12px;margin-top:18px}
-.cause-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:65px}
+.cause-grid{display:grid;grid-template-columns:minmax(0,1fr);max-width:760px;gap:40px;margin:65px auto 0}
 .cause-grid img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px}
 .cause-grid figcaption{font-size:8px;color:var(--muted);margin-top:10px}
 .cause-grid .eyebrow{font-size:8px;margin-top:28px}

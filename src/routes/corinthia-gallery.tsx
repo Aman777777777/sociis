@@ -138,15 +138,6 @@ const gatheringStories = [
 
 const causes = [
   {
-    image: "diana.webp",
-    alt: "Dr Tessy Ojo CBE speaking at The 64, with a portrait of Diana behind her",
-    caption: "Dr Tessy Ojo CBE · The 64",
-    category: "Young people & positive change",
-    title: "The Diana Award",
-    description: "Supporting young people with the courage to create positive change.",
-    href: "https://diana-award.org.uk/",
-  },
-  {
     image: "under-one-sky.webp",
     alt: "A street-level conversation in Under One Sky’s community work",
     caption: "Human connection · Under One Sky",
@@ -858,13 +849,13 @@ export function CorinthiaGalleryPage() {
                   </article>
                   <article>
                     <img
-                      src="/media/diana.webp"
-                      alt="Dr Tessy Ojo CBE speaking in front of a portrait of Diana"
+                      src="/media/family-shared-smile.webp"
+                      alt="Jeremie Landweer and his mother sharing a moment at The 64"
                       loading="lazy"
                     />
                     <div>
-                      <span className="gr-overline">The 64 · On stage</span>
-                      <h4>Dr Tessy Ojo CBE.</h4>
+                      <span className="gr-overline">The 64 · Corinthia Brussels</span>
+                      <h4>A moment together.</h4>
                     </div>
                   </article>
                 </div>

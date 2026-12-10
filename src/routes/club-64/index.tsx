@@ -206,10 +206,10 @@ function Club64() {
               <br />
               <a
                 className="club64-text-link"
-                href="/club-64-invitation.pdf"
-                download="Club-64-Invitation.pdf"
+                href="/club-64-invitation-under-one-sky.pdf"
+                download="Club-64-Invitation-Under-One-Sky.pdf"
               >
-                Download the invitation PDF
+                Download the updated invitation PDF
               </a>
             </div>
           </div>
@@ -359,8 +359,18 @@ function Club64() {
           <div className="club64-page-frame">
             <img
               className="club64-viewerimage"
-              src={`/media/club64-invitation-pages/${String(invitationPage + 1).padStart(2, "0")}.jpg`}
-              alt={`Club 64 invitation, page ${invitationPage + 1}. Tap to ${invitationZoomed ? "fit" : "enlarge"}.`}
+              src={
+                invitationPage === 7 || invitationPage === 13
+                  ? `/media/club64-invitation-updated-pages/${String(invitationPage + 1).padStart(2, "0")}.jpg`
+                  : `/media/club64-invitation-pages/${String(invitationPage + 1).padStart(2, "0")}.jpg`
+              }
+              alt={
+                invitationPage === 7
+                  ? "Club 64 invitation: a moment at Corinthia Brussels"
+                  : invitationPage === 13
+                    ? "Club 64 invitation: 20% of annual profit and Under One Sky"
+                    : `Club 64 invitation, page ${invitationPage + 1}. Tap to ${invitationZoomed ? "fit" : "enlarge"}.`
+              }
               width="1100"
               height="1467"
               role="button"

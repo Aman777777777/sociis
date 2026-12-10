@@ -93,6 +93,16 @@ describe("App routing", () => {
     expect(vipBodyHtml).toContain('href="/club-64#membership">Club 64 membership</a>');
   });
 
+  it("features Under One Sky without a Diana Award homepage card", () => {
+    expect(bodyHtml).not.toContain("The Diana Award");
+    expect(bodyHtml).not.toContain("diana-award.org.uk");
+    expect(bodyHtml).toContain("Explore Under One Sky");
+    expect(vipBodyHtml).toContain("20% of our annual profit");
+    expect(vipBodyHtml).toContain("Our featured cause");
+    expect(vipBodyHtml).toContain("Under One Sky");
+    expect(vipBodyHtml).not.toContain("The Diana Award");
+  });
+
   it("links the VIP invitation logo home and provides a back-to-top arrow", () => {
     expect(vipBodyHtml).toContain('<a class="brand" href="/" aria-label="SociisGroup homepage">');
     expect(vipBodyHtml).toContain('class="vip-back-to-top" href="#top" aria-label="Back to top"');
