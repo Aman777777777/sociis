@@ -48,6 +48,7 @@ describe("email updates popup", () => {
     expect(fallback).toHaveAttribute("target", "_blank");
     expect(document.querySelector("#signup-form")).not.toBeInTheDocument();
     expect(document.querySelector(".signup-demo-note")).not.toBeInTheDocument();
+    expect(document.querySelector('script[src="https://webforms.pipedrive.com/f/loader"]')).toBeNull();
   });
 
   it("opens after 8 seconds and 32px of scrolling without moving keyboard focus", () => {
@@ -117,6 +118,18 @@ describe("email updates popup", () => {
     fireEvent.click(openLink);
     fireEvent.click(document.querySelector("#signup-close")!);
     expect(document.activeElement).toBe(openLink);
+  });
+
+  it("loads the Pipedrive embed once, after opening the panel", () => {
+    mountSignupPanel();
+
+    fireEvent.click(openLink);
+    fireEvent.click(document.querySelector("#signup-close")!);
+    fireEvent.click(openLink);
+
+    expect(
+      document.querySelectorAll('script[src="https://webforms.pipedrive.com/f/loader"]'),
+    ).toHaveLength(1);
   });
 
 });

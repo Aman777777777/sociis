@@ -29,6 +29,7 @@ export function initializeSignupPopup(documentRef: Document = document): () => v
   }
 
   let isOpen = false;
+  let pipedriveLoader: HTMLScriptElement | null = null;
   let returnFocusTarget: HTMLElement | null = null;
   let accumulatedReadingMs = 0;
   let visibleSince = documentRef.visibilityState === "visible" ? Date.now() : null;
@@ -88,6 +89,13 @@ export function initializeSignupPopup(documentRef: Document = document): () => v
     isOpen = true;
     saveShownState();
     syncViewportHeight();
+
+    if (!pipedriveLoader) {
+      pipedriveLoader = documentRef.createElement("script");
+      pipedriveLoader.src = "https://webforms.pipedrive.com/f/loader";
+      pipedriveLoader.async = true;
+      documentRef.body.appendChild(pipedriveLoader);
+    }
 
     if (!automatic) title.focus({ preventScroll: true });
   };
@@ -165,5 +173,6 @@ export function initializeSignupPopup(documentRef: Document = document): () => v
     view.removeEventListener("resize", syncViewportHeight);
     view.visualViewport?.removeEventListener("resize", syncViewportHeight);
     view.visualViewport?.removeEventListener("scroll", syncViewportHeight);
+    pipedriveLoader?.remove();
   };
 }

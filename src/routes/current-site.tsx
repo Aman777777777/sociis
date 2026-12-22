@@ -48,15 +48,10 @@ export function CurrentSite() {
     script.src = "/app.js";
     script.async = false;
     document.body.appendChild(script);
-    const pipedriveLoader = document.createElement("script");
-    pipedriveLoader.src = "https://webforms.pipedrive.com/f/loader";
-    pipedriveLoader.async = true;
-    document.body.appendChild(pipedriveLoader);
     const cleanupSignupPopup = initializeSignupPopup();
     return () => {
       cleanupSignupPopup();
       script.remove();
-      pipedriveLoader.remove();
     };
   }, []);
 
