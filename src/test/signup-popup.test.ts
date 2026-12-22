@@ -33,20 +33,21 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-describe("email updates preview", () => {
-  it("shows active marketing consent and identifies the local-only preview", () => {
+describe("email updates popup", () => {
+  it("uses one Pipedrive form embed with a direct-link fallback", () => {
     mountSignupPanel();
 
-    expect(document.querySelector(".signup-copy")).toHaveTextContent(
-      "This preview does not send emails or save your details.",
-    );
-    expect(document.querySelector("#signup-consent")).toBeRequired();
-    expect(document.querySelector(".signup-consent")).toHaveTextContent(
-      "Yes, I would like sociisgroup to email me about BEE, partnerships and upcoming gatherings.",
-    );
-    expect(document.querySelector(".signup-demo-note")).toHaveTextContent(
-      "does not submit your email or record your choice",
-    );
+    const embeds = document.querySelectorAll<HTMLElement>("#signup-panel .pipedriveWebForms");
+    const fallback = document.querySelector<HTMLAnchorElement>(".signup-fallback a");
+    const formUrl =
+      "https://webforms.pipedrive.com/f/6xYeDD8F8uhOWY3vrNhtVVJ5uZbfb8Fosb8QKkkYTKwpUHCm3TI7bpoAEc8bj8qd91";
+
+    expect(embeds).toHaveLength(1);
+    expect(embeds[0]).toHaveAttribute("data-pd-webforms", formUrl);
+    expect(fallback).toHaveAttribute("href", formUrl);
+    expect(fallback).toHaveAttribute("target", "_blank");
+    expect(document.querySelector("#signup-form")).not.toBeInTheDocument();
+    expect(document.querySelector(".signup-demo-note")).not.toBeInTheDocument();
   });
 
   it("opens after 8 seconds and 32px of scrolling without moving keyboard focus", () => {
@@ -118,33 +119,4 @@ describe("email updates preview", () => {
     expect(document.activeElement).toBe(openLink);
   });
 
-  it("validates email and opt-in locally, then shows a non-submission demo confirmation", () => {
-    mountSignupPanel();
-    fireEvent.click(openLink);
-
-    const form = document.querySelector<HTMLFormElement>("#signup-form")!;
-    const email = document.querySelector<HTMLInputElement>("#signup-email")!;
-    const consent = document.querySelector<HTMLInputElement>("#signup-consent")!;
-    const emailError = document.querySelector<HTMLElement>("#signup-email-error")!;
-    const consentError = document.querySelector<HTMLElement>("#signup-consent-error")!;
-    const success = document.querySelector<HTMLElement>("#signup-success")!;
-
-    fireEvent.submit(form);
-    expect(emailError).not.toHaveAttribute("hidden");
-    expect(consentError).not.toHaveAttribute("hidden");
-
-    email.value = "not-an-email";
-    consent.checked = true;
-    fireEvent.submit(form);
-    expect(emailError).not.toHaveAttribute("hidden");
-    expect(consentError).toHaveAttribute("hidden");
-
-    email.value = "person@example.com";
-    fireEvent.submit(form);
-    expect(success).not.toHaveAttribute("hidden");
-    expect(success).toHaveTextContent("no subscription was created");
-    expect(success).toHaveTextContent("Pipedrive");
-    expect(email).toHaveValue("");
-    expect(consent).not.toBeChecked();
-  });
 });

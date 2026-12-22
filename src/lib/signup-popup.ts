@@ -8,25 +8,9 @@ export function initializeSignupPopup(documentRef: Document = document): () => v
   const title = documentRef.querySelector<HTMLElement>("#signup-title");
   const closeButton = documentRef.querySelector<HTMLButtonElement>("#signup-close");
   const openLink = documentRef.querySelector<HTMLAnchorElement>("#email-updates-open");
-  const form = documentRef.querySelector<HTMLFormElement>("#signup-form");
-  const emailInput = documentRef.querySelector<HTMLInputElement>("#signup-email");
-  const emailError = documentRef.querySelector<HTMLElement>("#signup-email-error");
-  const consentInput = documentRef.querySelector<HTMLInputElement>("#signup-consent");
-  const consentError = documentRef.querySelector<HTMLElement>("#signup-consent-error");
-  const successMessage = documentRef.querySelector<HTMLElement>("#signup-success");
+  const embed = documentRef.querySelector<HTMLElement>("#signup-panel .pipedriveWebForms");
 
-  if (
-    !panel ||
-    !title ||
-    !closeButton ||
-    !openLink ||
-    !form ||
-    !emailInput ||
-    !emailError ||
-    !consentInput ||
-    !consentError ||
-    !successMessage
-  ) {
+  if (!panel || !title || !closeButton || !openLink || !embed) {
     throw new Error("The email updates panel is missing required markup.");
   }
 
@@ -75,22 +59,10 @@ export function initializeSignupPopup(documentRef: Document = document): () => v
     }
   };
 
-  const clearFormState = () => {
-    form.reset();
-    emailError.textContent = "";
-    emailError.hidden = true;
-    emailInput.removeAttribute("aria-invalid");
-    consentError.textContent = "";
-    consentError.hidden = true;
-    consentInput.removeAttribute("aria-invalid");
-    successMessage.hidden = true;
-  };
-
   const closePanel = () => {
     if (!isOpen) return;
     panel.hidden = true;
     isOpen = false;
-    clearFormState();
 
     const target = returnFocusTarget;
     returnFocusTarget = null;
@@ -158,45 +130,6 @@ export function initializeSignupPopup(documentRef: Document = document): () => v
     }
   };
 
-  const handleSubmit = (event: SubmitEvent) => {
-    event.preventDefault();
-
-    const emailIsValid = emailInput.value.trim().length > 0 && emailInput.validity.valid;
-    const consentIsValid = consentInput.checked;
-    emailError.textContent = emailIsValid ? "" : "Enter a valid email address.";
-    emailError.hidden = emailIsValid;
-    emailInput.setAttribute("aria-invalid", String(!emailIsValid));
-    consentError.textContent = consentIsValid
-      ? ""
-      : "Please tick the box to opt in to email updates.";
-    consentError.hidden = consentIsValid;
-    consentInput.setAttribute("aria-invalid", String(!consentIsValid));
-
-    if (!emailIsValid || !consentIsValid) {
-      (emailIsValid ? consentInput : emailInput).focus();
-      return;
-    }
-
-    clearFormState();
-    successMessage.hidden = false;
-  };
-
-  const clearEmailError = () => {
-    if (emailInput.value.trim() && emailInput.validity.valid) {
-      emailError.textContent = "";
-      emailError.hidden = true;
-      emailInput.removeAttribute("aria-invalid");
-    }
-  };
-
-  const clearConsentError = () => {
-    if (consentInput.checked) {
-      consentError.textContent = "";
-      consentError.hidden = true;
-      consentInput.removeAttribute("aria-invalid");
-    }
-  };
-
   const handleOutsideDialogMutation = () => maybeAutoOpen();
 
   openLink.addEventListener("click", handleOpenLink);
@@ -207,10 +140,6 @@ export function initializeSignupPopup(documentRef: Document = document): () => v
   view.addEventListener("resize", syncViewportHeight, { passive: true });
   view.visualViewport?.addEventListener("resize", syncViewportHeight, { passive: true });
   view.visualViewport?.addEventListener("scroll", syncViewportHeight, { passive: true });
-  form.addEventListener("submit", handleSubmit);
-  emailInput.addEventListener("input", clearEmailError);
-  consentInput.addEventListener("change", clearConsentError);
-
   const observer = new view.MutationObserver(handleOutsideDialogMutation);
   if (documentRef.body) {
     observer.observe(documentRef.body, {
@@ -236,8 +165,5 @@ export function initializeSignupPopup(documentRef: Document = document): () => v
     view.removeEventListener("resize", syncViewportHeight);
     view.visualViewport?.removeEventListener("resize", syncViewportHeight);
     view.visualViewport?.removeEventListener("scroll", syncViewportHeight);
-    form.removeEventListener("submit", handleSubmit);
-    emailInput.removeEventListener("input", clearEmailError);
-    consentInput.removeEventListener("change", clearConsentError);
   };
 }
